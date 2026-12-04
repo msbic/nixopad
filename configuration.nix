@@ -17,6 +17,15 @@
     ];
   };
 
+  hardware.bluetooth = {
+    enable = true;
+    powerOnBoot = true;
+  };
+
+  services.blueman.enable = true;
+
+  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  
   environment.sessionVariables = {
     LIBVA_DRIVER_NAME = "iHD";
   };
@@ -102,6 +111,11 @@
   # Install firefox.
   programs.firefox.enable = true;
 
+  programs.java = {
+  enable = true;
+  package = pkgs.jdk25;
+  }
+  ;
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
@@ -125,6 +139,10 @@ environment.systemPackages = with pkgs; [
      openvpn
      telegram-desktop
      signal-desktop
+     vscode
+     ruby
+     rbenv
+     transmission_4-gtk
   ];
 
   # List packages installed in system profile.
